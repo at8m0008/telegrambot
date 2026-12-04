@@ -45,7 +45,7 @@ async def process_name(message: Message, state: FSMContext):
         await message.answer("Ого, какое длинное! Давай покороче, до 30 символов.")
         return
     await state.update_data(name=name)
-    await message.answer(f"Приятно познакомиться, {name}! Сколько тебе лет?")
+    await message.answer(f"Приятно познакомиться, {name}! Какой у тебя уровень?")
     await state.set_state(Form.lvl)
 
 @dp.message(Form.lvl)
@@ -56,9 +56,8 @@ async def lvl(message: Message, state: FSMContext):
         return
     age = int(text)
     await state.update_data(age=age)
-    await state.set_state(Form.place)
     await message.answer(f"Отлично, записал! У тебя {age} уровень.")
-    await state.clear()
+    await state.set_state(Form.place)
 @dp.message(Form.place)
 async def place(message: Message, state: FSMContext):
     text = message.text
