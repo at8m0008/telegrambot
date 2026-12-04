@@ -56,12 +56,12 @@ async def lvl(message: Message, state: FSMContext):
         return
     age = int(text)
     await state.update_data(age=age)
-    await message.answer(f"Отлично, записал! У тебя {age} уровень.")
+    await message.answer(f"Отлично, записал! У тебя {age} уровень. Какой твой любимый режим?")
     await state.set_state(Form.place)
 @dp.message(Form.place)
 async def place(message: Message, state: FSMContext):
     text = message.text
-    if text == "Pvp" or "PvE" or "Рейды":
+    if text == "Pvp" or text == "PvE" or text == "Рейды":
         await message.answer(f"Записал. твой любимый режим - {text}")
         await state.clear()
     else:
