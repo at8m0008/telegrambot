@@ -37,7 +37,10 @@ async def cancel_dialog(message: Message, state: FSMContext):
     await message.answer("Окей, отменил анкету 🐤 Если что — набери /join, чтобы начать заново."
     )
 
-
+@router.message(Command('anketa'))
+async def show_form(message: Message, state: FSMContext):
+    await state.set_state(Join.nick)
+    await message.answer("Привет! Давай заполним анкету. Какой твой ник?")
 
 
 
