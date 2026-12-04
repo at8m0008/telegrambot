@@ -24,8 +24,8 @@ router = Router()
 
 class Form(StatesGroup):
     name = State()
-    age = State()
-    minutes = State()
+    lvl = State()
+    place = State()
 @router.message(Command('anketa'))
 async def show_form(message: Message, state: FSMContext):
     await state.set_state(Form.name)
@@ -46,8 +46,27 @@ async def process_name(message: Message, state: FSMContext):
         return
     await state.update_data(name=name)
     await message.answer(f"Приятно познакомиться, {name}! Сколько тебе лет?")
-    await state.set_state(Form.age)
+    await state.set_state(Form.lvl)
 
+@dp.message(Form.lvl)
+async def lvl(message: Message, state: FSMContext):
+    text = message.text
+    if text is None or not text.isdigit():
+        await message.answer("Нужно число")
+        return
+    age = int(text)
+    await state.update_data(age=age)
+    await state.set_state(Form.place)
+    await message.answer(f"Отлично, записал! У тебя {age} уровень.")
+    await state.clear()
+@dp.message(Form.place)
+async def place(message: Message, state: FSMContext):
+    text = message.text
+    if text == "Pvp" or "PvE" or "Рейды":
+        await message.answer(f"Записал. твой любимый режим - {text}")
+        await state.clear()
+    else:
+        await message.answer("Выбери из списка: PvP, PvE, Рейды")
 # @dp.message(Form.age)
 # async def process_age(message: Message, state: FSMContext):
 #     text = message.text
